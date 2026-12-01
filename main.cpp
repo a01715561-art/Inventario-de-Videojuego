@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <iomanip>
+#include <limits>
 #include "sorts.h"
 
 struct Objeto {
@@ -152,6 +153,39 @@ void buscarObjeto( const DList<Objeto>& inventario, const std::string& nombre ) 
     }
 }
 
+// Complejidad de agregarObjeto:
+// Mejor caso: O(1)
+// Caso promedio: O(1)
+// Peor caso: O(1)
+// Solicita los datos de un nuevo objeto y lo inserta al final de la DList
+// mediante insertion(), cuya complejidad es O(1).
+void agregarObjeto( DList<Objeto>& inventario ) {
+    std::string nombre;
+    int tamano = 0;
+    double peso = 0.0;
+
+    std::cout << "Ingresa el nombre del objeto (Primera MAYUSCULA, sin espacios): ";
+    std::cin >> nombre;
+
+    std::cout << "Ingresa el tamano en slots: ";
+    while ( !( std::cin >> tamano ) || tamano <= 0 ) {
+        std::cin.clear();
+        std::cin.ignore( std::numeric_limits<std::streamsize>::max(), '\n' );
+        std::cout << "Tamano no valido. Ingresa un numero entero mayor a 0: ";
+    }
+
+    std::cout << "Ingresa el peso en kg: ";
+    while ( !( std::cin >> peso ) || peso <= 0.0 ) {
+        std::cin.clear();
+        std::cin.ignore( std::numeric_limits<std::streamsize>::max(), '\n' );
+        std::cout << "Peso no valido. Ingresa un peso mayor a 0: ";
+    }
+
+    Objeto nuevo( nombre, tamano, peso );
+    inventario.insertion( nuevo );
+    std::cout << "\n[!] Objeto agregado al inventario.\n";
+}
+
 int main() {
     DList<Objeto> inventario;
 
@@ -160,16 +194,21 @@ int main() {
     }
 
     int opcion = 0;
-    while ( opcion != 6 ) {
+    while ( opcion != 7 ) {
         std::cout << "\n==== Maletin ====\n";
         std::cout << "1. Ver inventario actual\n";
         std::cout << "2. Ordenar por nombre\n";
         std::cout << "3. Ordenar por tamano\n";
         std::cout << "4. Ordenar por peso\n";
         std::cout << "5. Buscar objeto por nombre\n";
-        std::cout << "6. Guardar y Salir\n";
+        std::cout << "6. Agregar objeto al inventario\n";
+        std::cout << "7. Guardar y Salir\n";
         std::cout << "Selecciona una opcion: ";
-        std::cin >> opcion;
+        if ( !( std::cin >> opcion ) ) {
+            std::cin.clear();
+            std::cin.ignore( std::numeric_limits<std::streamsize>::max(), '\n' );
+            opcion = 0;
+        }
 
         switch ( opcion ) {
             case 1:
@@ -198,6 +237,9 @@ int main() {
                 break;
             }
             case 6:
+                agregarObjeto( inventario );
+                break;
+            case 7:
                 guardarInventario( "inventario_guardado.txt", inventario );
                 std::cout << "\nSaliendo...\n";
                 break;
