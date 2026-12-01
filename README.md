@@ -9,7 +9,7 @@ Cada objeto contiene:
 * Tamaño
 * Peso
 
-En este avance, el programa carga los registros desde el archivo `objetos.txt`, los almacena como objetos de tipo `Objeto` dentro de una lista ligada dinámica (ej. `LinkedList<Objeto>`) y permite mostrarlos, ordenarlos (por nombre, tamaño o peso), realizar búsquedas específicas por nombre, y guardar el estado actual.
+En este avance, el programa carga los registros desde el archivo `objetos.txt`, los almacena como objetos de tipo `Objeto` dentro de una lista ligada dinámica (ej. `LinkedList<Objeto>`) y permite mostrarlos, agregar nuevos objetos, ordenarlos (por nombre, tamaño o peso), realizar búsquedas específicas por nombre, y guardar el estado actual.
 
 Como corrección del primer avance, se reemplazó la estructura estática/contigua (`std::vector`) por una estructura de datos dinámica propia basada en nodos enlazados, cumpliendo con los estándares de manejo de memoria requeridos.
 
@@ -30,12 +30,13 @@ Al iniciar, el programa carga automáticamente la información almacenada en `ob
 3. Ordenar por Tamaño
 4. Ordenar por Peso
 5. Buscar objeto
-6. Guardar inventario y Salir
+6. Agregar objeto al inventario
+7. Guardar inventario y Salir
 Selecciona una opcion:
 
 ```
 
-Las opciones permiten visualizar los ítems, organizarlos bajo tres criterios distintos utilizando el algoritmo Merge Sort, buscar un elemento específico en tiempo real, y exportar los datos al salir.
+Las opciones permiten visualizar los ítems, organizarlos bajo tres criterios distintos utilizando el algoritmo Merge Sort, buscar un elemento específico en tiempo real, agregar nuevos objetos validando sus datos y exportar los datos al salir.
 
 ## Estructura de datos
 
@@ -111,6 +112,12 @@ Como se recorren los *n* registros del archivo y cada inserción cuesta O(1):
 * Caso promedio: O(n)
 * Peor caso: O(n)
 
+  Agregar objeto al inventario
+La opción 6 permite agregar un nuevo objeto desde la consola solicitando su nombre, tamaño (entero mayor a 0) y peso (número mayor a 0), validando las entradas para evitar errores e insertándolo al final mediante inventario.insertion(nuevo):
+- Mejor caso: O(1)
+- Caso promedio: O(1)
+- Peor caso: O(1)
+
 ## Algoritmo de ordenamiento
 
 Para organizar el maletín se utiliza **Merge Sort** adaptado para funcionar sobre nodos enlazados.
@@ -182,6 +189,7 @@ Las principales operaciones del maletín tienen las siguientes complejidades:
 * Buscar objeto: O(n)
 * Guardar inventario: O(n)
 * Ordenar con Merge Sort: O(n log n)
+* Agregar objeto: O(1)
 
 Para un flujo típico donde el usuario carga el archivo, ordena el maletín, y visualiza la tabla resultante:
 `O(n) + O(n log n) + O(n)`
@@ -204,6 +212,7 @@ También se analizaron las funciones:
 * Búsqueda iterativa de strings
 * Escritura hacia archivo local
 * Algoritmo Merge Sort (mejor, promedio y peor caso)
+* Insercion de objetos desde el menu 
 Se concluyó correctamente que la operación asintótica con mayor crecimiento (el cuello de botella) en el sistema es el ordenamiento de los objetos, estableciéndose en:
 `O(n log n)`
 
@@ -246,3 +255,5 @@ El sistema del Maletín RE4 actualmente permite:
 * Efectuar búsquedas lineales por nombre de objeto.
 * Guardar de manera persistente el estado actual (ordenamiento) del inventario en un documento externo de salida.
 * Evaluar correctamente y de forma desglosada la complejidad espacial y temporal (Mejor, Promedio y Peor Caso) de todas las facetas del software.
+* Agregar nuevos objetos al inventario desde el programa validando sus datos.
+* 
